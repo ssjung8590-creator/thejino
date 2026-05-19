@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>두뇌 활짝! 틀린그림 찾기 🔍 - 시니어 치매 예방 게임</title>
+  <meta name="description" content="시니어 어르신들의 인지 능력 향상과 치매 예방을 위해 특별히 설계된 따뜻하고 편안한 틀린그림 찾기 게임입니다.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ==================== [1] 홈 화면 ==================== -->
+    <main id="home-screen" class="screen active">
+      <div class="title-area">
+        <span class="logo-icon" aria-hidden="true">🔍</span>
+        <h1 class="main-title">두뇌 활짝! 틀린그림 찾기</h1>
+        <p class="sub-title">두 개의 그림을 비교해서 다른 곳을 찾아보세요!</p>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="start-game-btn" class="btn btn-primary" aria-label="게임 시작하기">
+          <span>🎮</span> 게임 시작하기
+        </button>
+        <button id="how-to-btn" class="btn btn-secondary" aria-label="게임 방법 설명">
+          <span>💡</span> 게임 방법 안내
+        </button>
+      </div>
+
+      <div class="info-banner">
+        <strong>💡 어르신들의 두뇌 건강 비결!</strong><br>
+        매일 10분씩 틀린그림을 찾으면 집중력이 살아나고,<br>
+        치매를 효과적으로 예방할 수 있어 두뇌가 활짝 젊어집니다.
+      </div>
+    </main>
+
+    <!-- ==================== [2] 모드 선택 화면 ==================== -->
+    <section id="mode-screen" class="screen">
+      <div class="title-area">
+        <span class="logo-icon" aria-hidden="true">🌱</span>
+        <h2 class="main-title">원하시는 게임 방식을 선택하세요</h2>
+        <p class="sub-title">어르신에게 가장 편안한 방식을 선택해 보세요.</p>
+      </div>
+
+      <div class="mode-card-container">
+        <!-- 힐링 모드 -->
+        <div id="mode-healing" class="mode-card healing" role="button" tabindex="0" aria-label="시간 제한 없는 힐링 모드">
+          <div class="mode-icon">🌸</div>
+          <h3 class="mode-title">힐링 모드</h3>
+          <p class="mode-desc">
+            <strong>시간 제한이 전혀 없습니다!</strong><br>
+            틀려도 벌칙이 없으니 경치와 소리를 즐기며<br>
+            느긋하고 행복하게 찾아보세요. (추천)
+          </p>
+        </div>
+
+        <!-- 일반 모드 -->
+        <div id="mode-normal" class="mode-card normal" role="button" tabindex="0" aria-label="시간 제한이 있는 일반 모드">
+          <div class="mode-icon">⏰</div>
+          <h3 class="mode-title">일반 모드</h3>
+          <p class="mode-desc">
+            <strong>제한 시간 90초가 주어집니다!</strong><br>
+            틀리면 시간이 5초 줄어들어요.<br>
+            긴장감 있는 두뇌 훈련을 원하시는 분께 추천합니다.
+          </p>
+        </div>
+      </div>
+
+      <button id="mode-back-btn" class="btn btn-outline" aria-label="처음 화면으로 돌아가기">
+        <span>⬅️</span> 뒤로 가기
+      </button>
+    </section>
+
+    <!-- ==================== [3] 게임 플레이 화면 ==================== -->
+    <section id="game-screen" class="screen">
+      
+      <!-- 상단 컨트롤러 바 -->
+      <header class="game-header">
+        <div class="header-left">
+          <button id="exit-btn" class="control-btn" title="처음 화면으로" aria-label="게임 종료 후 처음으로">🏠</button>
+          <div id="stage-title" class="level-indicator">제 1 단계</div>
+        </div>
+        
+        <div class="header-center">
+          <!-- 꽃 모양 점수판 -->
+          <div id="score-board" class="flower-score" aria-label="남은 다른 곳 개수">
+            <span class="flower-icon" id="flower-1">🌸</span>
+            <span class="flower-icon" id="flower-2">🌸</span>
+            <span class="flower-icon" id="flower-3">🌸</span>
+            <span class="flower-icon" id="flower-4">🌸</span>
+            <span class="flower-icon" id="flower-5">🌸</span>
+          </div>
+          
+          <!-- 타이머 (힐링 모드일 땐 '시간 무제한' 텍스트 표시) -->
+          <div id="timer-display" class="timer-container">
+            <span>⏱️</span> <span id="timer-value">01:30</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- 힌트 버튼 (펄스 효과) -->
+          <button id="hint-btn" class="btn" style="position: relative; font-size: 18px; padding: 8px 16px; border-radius: 50px;" aria-label="힌트 보기">
+            <span>💡</span> 힌트 <span class="hint-count" id="hint-remain">3</span>
+          </button>
+          <!-- 소리 ON/OFF 버튼 -->
+          <button id="sound-btn" class="control-btn active" title="소리 켜기/끄기" aria-label="소리 설정 변경">🔊</button>
+        </div>
+      </header>
+
+      <!-- 플레이 영역 (좌우 이미지 배치) -->
+      <div class="play-area">
+        <!-- 원본 이미지 카드 -->
+        <article class="image-card" id="left-card">
+          <h3 class="image-label">[그림 1] 원본</h3>
+          <div class="svg-wrapper" id="left-wrapper">
+            <!-- SVG 동적 삽입 -->
+            <div class="click-overlay" id="left-overlay"></div>
+          </div>
+        </article>
+
+        <!-- 틀린그림 이미지 카드 -->
+        <article class="image-card" id="right-card">
+          <h3 class="image-label">[그림 2] 틀린 그림 찾기</h3>
+          <div class="svg-wrapper" id="right-wrapper">
+            <!-- SVG 동적 삽입 -->
+            <div class="click-overlay" id="right-overlay"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 하단 격려 메시지 전광판 -->
+      <div class="message-board">
+        <div id="cheer-message" class="cheer-message">
+          "천천히 살펴보세요. 두 눈을 크게 뜨면 다 보인답니다! 😊"
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- ==================== [4] 안내 및 결과 모달 ==================== -->
+  
+  <!-- [1] 게임 방법 모달 -->
+  <div id="guide-modal" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-icon">💡</span>
+      <h3 class="modal-title">게임 방법 안내</h3>
+      <ol class="guide-list">
+        <li>좌측 원본과 우측 틀린 그림을 서로 <strong>비교</strong>합니다.</li>
+        <li>서로 다른 부분 <strong>5군데</strong>를 찾아 손가락으로 꾹 누르거나 마우스로 클릭합니다.</li>
+        <li>정답을 맞추면 예쁜 <strong>초록색 꽃잎</strong>이 켜집니다.</li>
+        <li>너무 어려울 땐 우측 상단의 <strong>힌트(💡) 버튼</strong>을 눌러 보세요!</li>
+      </ol>
+      <div class="modal-buttons">
+        <button id="guide-close-btn" class="btn btn-primary" aria-label="확인 완료">알겠습니다!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- [2] 단계 성공 모달 -->
+  <div id="clear-modal" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-icon">🎉</span>
+      <h3 class="modal-title" id="clear-title">참 잘하셨어요!</h3>
+      <p class="modal-text" id="clear-text">
+        정말 대단한 집중력이십니다!<br>
+        뇌 세포가 활짝 깨어나고 있습니다.
+      </p>
+      <div class="modal-buttons">
+        <button id="next-stage-btn" class="btn btn-primary" aria-label="다음 단계 가기">다음 단계로 ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- [3] 시간 초과 (게임오버) 모달 -->
+  <div id="gameover-modal" class="modal-overlay">
+    <div class="modal-content" style="border-color: var(--color-danger);">
+      <span class="modal-icon">⏰</span>
+      <h3 class="modal-title" style="color: var(--color-danger);">시간이 다 되었어요!</h3>
+      <p class="modal-text">
+        괜찮습니다! 어르신의 뇌는 충분히 잘 훈련하셨어요.<br>
+        시간 제한 없이 더 편하게 즐길 수 있는 **'힐링 모드'**를 해보시는 것은 어떨까요?
+      </p>
+      <div class="modal-buttons">
+        <button id="retry-btn" class="btn btn-primary" aria-label="다시 도전하기">다시 도전</button>
+        <button id="over-home-btn" class="btn btn-outline" aria-label="처음 화면으로 가기">처음 화면으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- [4] 전체 최종 성공 모달 -->
+  <div id="complete-modal" class="modal-overlay">
+    <div class="modal-content" style="border-color: #eab308; max-width: 550px;">
+      <span class="modal-icon" style="animation: pulse-slow 1.5s infinite;">🏆</span>
+      <h3 class="modal-title" style="color: #eab308; font-size: 36px;">축하드립니다! 만점!</h3>
+      <p class="modal-text" style="font-size: 20px;">
+        준비된 모든 틀린그림을 완벽히 찾아내셨습니다!<br><br>
+        어르신의 두뇌 나이가 <strong>10년은 젊어지셨어요!</strong><br>
+        앞으로도 매일 매일 재미있게 참여해 보세요.
+      </p>
+      <div class="modal-buttons">
+        <button id="complete-home-btn" class="btn btn-primary" aria-label="처음 화면으로 돌아가기">처음 화면으로 🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 푸터 ==================== -->
+  <footer>
+    <p>© 2026 두뇌 활짝! 실버 치매예방 틀린그림찾기 연구소. 어르신들의 기억 건강을 응원합니다.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
